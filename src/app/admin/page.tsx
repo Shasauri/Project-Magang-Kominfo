@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { DayPicker } from "react-day-picker";
 import { ReportHints } from "@/components/report-hints";
 import "react-day-picker/dist/style.css";
@@ -152,6 +153,7 @@ const fetchAllReports = async (
 };
 
 export default function DashboardPage() {
+  const router = useRouter();
   const [userName, setUserName] = useState("Admin");
   const [dashboardData, setDashboardData] = useState({ 
     total_users: 0, 
@@ -208,6 +210,15 @@ export default function DashboardPage() {
   const [mediaTypes, setMediaTypes] = useState<any[]>([]);
   const [selectedMediaTypeId, setSelectedMediaTypeId] = useState<string>("");
   const [isExportingExcel, setIsExportingExcel] = useState(false);
+
+  const handleSessionExpired = useCallback(() => {
+    setIsPrintModalOpen(false);
+    setSelectedReportId(null);
+    setPrintReportData(null);
+    setIsRecapModalOpen(false);
+    alert("Sesi login sudah habis. Silakan login kembali.");
+    router.replace("/login");
+  }, [router]);
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(searchTerm), 500);
@@ -288,6 +299,10 @@ export default function DashboardPage() {
           status?: number;
           responseData?: unknown;
         };
+        if (reportError.status === 401) {
+          handleSessionExpired();
+          return;
+        }
         setReportsError(reportError.message);
         console.error(
           "Gagal mengambil laporan admin:",
@@ -307,6 +322,7 @@ export default function DashboardPage() {
     statusFilter,
     mediaTypeFilter,
     advancedFilters,
+    handleSessionExpired,
   ]);
 
   const openPrintModal = async (reportId: number) => {
@@ -320,6 +336,10 @@ export default function DashboardPage() {
       const res = await fetch(`/api/backend/admin/reports/${reportId}`, {
         headers: { "Authorization": `Bearer ${token}` }
       });
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       if (res.ok) {
         const data = await res.json();
         setPrintReportData(data.report);
@@ -355,6 +375,10 @@ export default function DashboardPage() {
         body: JSON.stringify({ status: newStatus })
       });
 
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       if (res.ok) {
         setRefreshTrigger(prev => prev + 1);
       } else {
@@ -379,6 +403,10 @@ export default function DashboardPage() {
         headers: { "Authorization": `Bearer ${token}` }
       });
 
+      if (pdfRes.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       if (pdfRes.ok) {
         const blob = await pdfRes.blob();
         const url = window.URL.createObjectURL(blob);
@@ -415,6 +443,10 @@ export default function DashboardPage() {
         headers: { "Authorization": `Bearer ${token}` }
       });
 
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       if (res.ok) {
         const blob = await res.blob();
         const url = window.URL.createObjectURL(blob);
@@ -452,6 +484,10 @@ export default function DashboardPage() {
         headers: { "Authorization": `Bearer ${token}` }
       });
 
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       if (res.ok) {
         const blob = await res.blob();
         const downloadUrl = window.URL.createObjectURL(blob);
