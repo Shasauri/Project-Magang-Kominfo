@@ -606,9 +606,9 @@ export default function DashboardPage() {
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7"><path fillRule="evenodd" d="M7.5 5.25a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3v.205c.933.085 1.857.197 2.774.334 1.454.218 2.476 1.483 2.476 2.917v3.033c0 1.211-.734 2.352-1.936 2.752A24.726 24.726 0 0 1 12 15.75c-2.73 0-5.36-.442-7.814-1.259-1.202-.4-1.936-1.541-1.936-2.752V8.706c0-1.434 1.022-2.7 2.476-2.917A48.814 48.814 0 0 1 7.5 5.455V5.25Zm7.5 0v.25a49.112 49.112 0 0 0-6 0v-.25a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5Zm-3 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clipRule="evenodd" /><path d="M3 18.4v-2.796a4.3 4.3 0 0 0 .713.31A26.226 26.226 0 0 0 12 17.25c2.892 0 5.68-.468 8.287-1.335.252-.084.49-.189.713-.311V18.4c0 1.452-1.047 2.728-2.523 2.923-2.12.282-4.282.427-6.477.427-2.195 0-4.356-.145-6.477-.427C4.047 21.128 3 19.852 3 18.4Z" /></svg>
             </div>
             <div>
-              <p className="text-xs text-slate-500 font-medium">Data Laporan Media</p>
+              <p className="text-xs text-slate-500 font-medium">Data Proposal Media</p>
               <h3 className="text-2xl font-bold text-slate-800">{dashboardData.total_reports}</h3>
-              <p className="text-[10px] text-slate-400 mt-1">Seluruh Data Laporan Media</p>
+              <p className="text-[10px] text-slate-400 mt-1">Seluruh Data Proposal Media</p>
             </div>
           </Card>
         </div>
@@ -617,8 +617,8 @@ export default function DashboardPage() {
         <div data-tour="admin-reports-table" className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 sm:p-6 lg:p-8">
           <div className="mb-6 flex flex-col gap-4">
             <div>
-              <h3 className="text-lg font-bold text-slate-800">Daftar laporan media</h3>
-              <p className="text-xs text-slate-400 mt-1">Memantau list laporan media dari pelapor</p>
+              <h3 className="text-lg font-bold text-slate-800">Daftar proposal media</h3>
+              <p className="text-xs text-slate-400 mt-1">Memantau list proposal media dari pelapor</p>
             </div>
 
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
@@ -798,8 +798,8 @@ export default function DashboardPage() {
 
         <Card className="rounded-2xl border border-slate-100 p-6">
           <div className="mb-4">
-            <h4 className="font-semibold text-sm text-slate-800">Status Laporan</h4>
-            <p className="text-[10px] text-slate-400">Rekap Status laporan</p>
+            <h4 className="font-semibold text-sm text-slate-800">Status proposal</h4>
+            <p className="text-[10px] text-slate-400">Rekap Status proposal</p>
           </div>
           <div className="space-y-3">
             <div className="flex items-center justify-between p-3 bg-blue-50/50 rounded-xl border border-blue-100">
@@ -807,7 +807,7 @@ export default function DashboardPage() {
                 <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4"><path fillRule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clipRule="evenodd" /></svg>
                 </div>
-                <span className="text-xs font-medium text-blue-800">Laporan diverifikasi</span>
+                <span className="text-xs font-medium text-blue-800">Proposal diverifikasi</span>
               </div>
               <span className="text-xs font-bold bg-blue-600 text-white px-3 py-1 rounded-full">{dashboardData.approved_reports || 0}</span>
             </div>
@@ -816,7 +816,7 @@ export default function DashboardPage() {
                 <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-slate-600">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" /></svg>
                 </div>
-                <span className="text-xs font-medium text-slate-600">Laporan belum diverifikasi</span>
+                <span className="text-xs font-medium text-slate-600">Proposal belum diverifikasi</span>
               </div>
               <span className="text-xs font-bold bg-slate-200 text-slate-600 px-3 py-1 rounded-full">{dashboardData.pending_reports || 0}</span>
             </div>

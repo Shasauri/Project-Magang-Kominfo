@@ -257,9 +257,9 @@ export default function PelaporDashboardPage() {
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7"><path fillRule="evenodd" d="M7.5 5.25a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3v.205c.933.085 1.857.197 2.774.334 1.454.218 2.476 1.483 2.476 2.917v3.033c0 1.211-.734 2.352-1.936 2.752A24.726 24.726 0 0 1 12 15.75c-2.73 0-5.36-.442-7.814-1.259-1.202-.4-1.936-1.541-1.936-2.752V8.706c0-1.434 1.022-2.7 2.476-2.917A48.814 48.814 0 0 1 7.5 5.455V5.25Zm7.5 0v.25a49.112 49.112 0 0 0-6 0v-.25a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5Zm-3 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clipRule="evenodd" /></svg>
               </div>
               <div>
-                <p className="text-xs text-slate-500 font-medium">Jumlah Data Laporan</p>
+                <p className="text-xs text-slate-500 font-medium">Jumlah Data Proposal</p>
                 <h3 className="text-3xl font-bold text-slate-800">{stats.total}</h3>
-                <p className="text-[10px] text-slate-400 mt-0.5">Seluruh Data Laporan Media</p>
+                <p className="text-[10px] text-slate-400 mt-0.5">Seluruh Data Proposal Media</p>
               </div>
             </div>
 
@@ -270,7 +270,7 @@ export default function PelaporDashboardPage() {
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7"><path d="M4.5 6.375a4.125 4.125 0 1 1 8.25 0 4.125 4.125 0 0 1-8.25 0ZM14.25 8.625a3.375 3.375 0 1 1 6.75 0 3.375 3.375 0 0 1-6.75 0ZM1.5 19.125a7.125 7.125 0 0 1 14.25 0v.003l-.001.119a.75.75 0 0 1-.363.63 13.067 13.067 0 0 1-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 0 1-.364-.63l-.001-.122ZM17.25 19.128l-.001.144a2.25 2.25 0 0 1-.233.96 10.088 10.088 0 0 0 5.06-1.01.75.75 0 0 0 .42-.643 4.875 4.875 0 0 0-6.957-4.611 8.586 8.586 0 0 1 1.71 5.157v.003Z" /></svg>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500 font-medium">Data Laporan Yang Telah Diverifikasi</p>
+                  <p className="text-xs text-slate-500 font-medium">Data Proposal Yang Telah Diverifikasi</p>
                   <h3 className="text-3xl font-bold text-slate-800">{stats.verified}</h3>
                 </div>
               </div>
@@ -280,7 +280,7 @@ export default function PelaporDashboardPage() {
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7"><path fillRule="evenodd" d="M7.5 5.25a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3v.205c.933.085 1.857.197 2.774.334 1.454.218 2.476 1.483 2.476 2.917v3.033c0 1.211-.734 2.352-1.936 2.752A24.726 24.726 0 0 1 12 15.75c-2.73 0-5.36-.442-7.814-1.259-1.202-.4-1.936-1.541-1.936-2.752V8.706c0-1.434 1.022-2.7 2.476-2.917A48.814 48.814 0 0 1 7.5 5.455V5.25Zm7.5 0v.25a49.112 49.112 0 0 0-6 0v-.25a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5Zm-3 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clipRule="evenodd" /><path d="M3 18.4v-2.796a4.3 4.3 0 0 0 .713.31A26.226 26.226 0 0 0 12 17.25c2.892 0 5.68-.468 8.287-1.335.252-.084.49-.189.713-.311V18.4c0 1.452-1.047 2.728-2.523 2.923-2.12.282-4.282.427-6.477.427-2.195 0-4.356-.145-6.477-.427C4.047 21.128 3 19.852 3 18.4Z" /></svg>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500 font-medium">Data Laporan Yang Belum Di Verifikasi</p>
+                  <p className="text-xs text-slate-500 font-medium">Data Proposal Yang Belum Di Verifikasi</p>
                   <h3 className="text-3xl font-bold text-slate-800">{stats.unverified}</h3>
                 </div>
               </div>
@@ -328,7 +328,7 @@ export default function PelaporDashboardPage() {
                   </thead>
                   <tbody className="divide-y divide-slate-50">
                     {reports.length === 0 ? (
-                      <tr><td colSpan={8} className="py-8 text-center text-slate-400">Belum ada data laporan.</td></tr>
+                      <tr><td colSpan={8} className="py-8 text-center text-slate-400">Belum ada data proposal.</td></tr>
                     ) : (
                       reports.map((item, idx) => (
                         <tr key={idx} className="hover:bg-slate-50 transition-colors">
@@ -417,8 +417,8 @@ export default function PelaporDashboardPage() {
         {/* Widget Status Laporan */}
         <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6">
           <div className="mb-4">
-            <h4 className="font-semibold text-sm text-slate-800">Status Laporan</h4>
-            <p className="text-[10px] text-slate-400">Rekap Status laporan</p>
+            <h4 className="font-semibold text-sm text-slate-800">Status Proposal</h4>
+            <p className="text-[10px] text-slate-400">Rekap Status proposal</p>
           </div>
           
           <div className="space-y-3">
@@ -427,7 +427,7 @@ export default function PelaporDashboardPage() {
                 <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4"><path fillRule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clipRule="evenodd" /></svg>
                 </div>
-                <span className="text-xs font-medium text-blue-800">Laporan diverifikasi</span>
+                <span className="text-xs font-medium text-blue-800">Proposal diverifikasi</span>
               </div>
               <span className="text-xs font-bold bg-blue-600 text-white px-4 py-1 rounded-full">
                 {stats.verified}
@@ -439,7 +439,7 @@ export default function PelaporDashboardPage() {
                 <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-slate-600">
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
                 </div>
-                <span className="text-xs font-medium text-slate-600">Laporan belum diverifikasi</span>
+                <span className="text-xs font-medium text-slate-600">Proposal belum diverifikasi</span>
               </div>
               <span className="text-xs font-bold bg-slate-200 text-slate-600 px-4 py-1 rounded-full">
                 {stats.unverified}
