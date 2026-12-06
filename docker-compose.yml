@@ -9,7 +9,6 @@ services:
     environment:
       - NODE_ENV=development
       - PORT=3000
-      - WATCHPACK_POLLING=true
       - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:8000/api}
     volumes:
       # Synchronize code changes live between local folder and container

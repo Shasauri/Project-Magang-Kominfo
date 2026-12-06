@@ -64,6 +64,9 @@ Akses aplikasi melalui browser di [http://localhost:3000](http://localhost:3000)
 ```bash
 # Build dan jalankan container
 docker compose up -d --build
+
+# Setelah mengubah dependency (package.json): buat ulang volume node_modules
+docker compose up -d --build -V
 ```
 
 ---

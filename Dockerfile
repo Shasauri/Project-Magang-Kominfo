@@ -2,21 +2,16 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# Copy package manifests
-COPY package*.json ./
+# Install from the lockfile so image builds are reproducible
+COPY package.json package-lock.json ./
+RUN npm ci
 
-# Install dependencies
-RUN npm install
-
-# Copy application code
+# App code is bind-mounted over this in docker-compose during development
 COPY . .
 
-# Expose Next.js server port
 EXPOSE 3000
 
-# Environment variables for dev server binding & HMR inside container
 ENV PORT=3000
-ENV WATCHPACK_POLLING=true
 
-# Command to run Next.js development server bound to all interfaces
+# Turbopack is the default in Next 16; binds to all interfaces for host access
 CMD ["npx", "next", "dev", "-H", "0.0.0.0", "-p", "3000"]
